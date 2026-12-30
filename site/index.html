@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>내 포트폴리오</title>
+</head>
+<body>
+  <h1>안녕하세요</h1>
+  <p>라즈베리파이에서 돌아가는 첫 페이지예요.</p>
+<p id="status">서버 상태 불러오는 중...</p>
+<script>
+async function loadStatus() {
+  const el = document.getElementById("status");
+  try {
+    const res = await fetch("/status");
+    if (!res.ok) throw new Error();
+    const d = await res.json();
+    el.textContent = `CPU ${d.cpu}% · 메모리 ${d.memory}% · 온도 ${d.temp}°C`;
+  } catch {
+    el.textContent = "상태를 불러올 수 없어요";
+  }
+}
+loadStatus();
+setInterval(loadStatus, 10000);
+</script>
+</body>
+</html>
